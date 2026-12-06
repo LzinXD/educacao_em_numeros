@@ -449,7 +449,7 @@ O projeto será considerado concluído quando:
 
 ## 14. Estado atual do projeto
 
-**Status:** Preparação concluída e exploração inicial dos microdados em andamento.
+**Status:** Preparação e obtenção das fontes concluídas; exploração e tratamento inicial em andamento.
 
 **Decisões já definidas:**
 - Tema: diagnóstico da educação básica no Maranhão.
@@ -468,6 +468,8 @@ O projeto será considerado concluído quando:
 - Pacote oficial do Censo Escolar 2025, versão 2, extraído localmente; os hashes MD5 dos seis CSVs conferem com o manifesto do INEP.
 - Inventário inicial dos arquivos, campos geográficos, granularidade e algumas regras de qualidade, documentado em `docs/estrutura_microdados_2025.md`.
 - Compatibilidade dos códigos municipais do Maranhão entre o INEP e o SIDRA (217 de 217), documentada em `docs/compatibilidade_ibge_2025.md`.
+- Notebook inicial com Pandas executado em `notebooks/01_exploracao_2025.ipynb`; identificadores e relações entre tabelas foram perfilados sem alterar os dados brutos.
+- Um registro fora do Maranhão tem rótulos geográficos vazios em cinco tabelas, embora os códigos estejam presentes; o caso foi documentado e não imputado.
 
 **Ainda não concluído:**
 - Seleção definitiva das variáveis.

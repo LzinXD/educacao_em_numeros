@@ -77,7 +77,11 @@ Para validar as bibliotecas instaladas:
 .\.venv\Scripts\python.exe -c "import pandas, numpy, matplotlib; print(pandas.__version__, numpy.__version__, matplotlib.__version__)"
 ```
 
-Dependências atualmente testadas: pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2 e openpyxl 3.1.5. `openpyxl` é usada para ler o dicionário oficial em Excel. Os intervalos de versões permitidos estão definidos em `requirements.txt`.
+Dependências atualmente testadas: pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2 e openpyxl 3.1.5. `openpyxl` é usada para ler o dicionário oficial em Excel. `ipykernel`, `nbformat` e `nbclient` dão suporte à criação e execução dos notebooks de exploração. Os intervalos de versões estão definidos em `requirements.txt`.
+
+## Exploração inicial
+
+O notebook [`notebooks/01_exploracao_2025.ipynb`](notebooks/01_exploracao_2025.ipynb) perfila chaves, ausências e variáveis selecionadas nas tabelas de escola, matrícula e docente. Para executá-lo no VS Code, abra-o a partir da pasta do projeto e selecione o interpretador Python de `.venv`. Ele lê arquivos em `data/raw/` sem alterá-los; campos vazios e escolas sem linha de matrícula são mantidos como situações distintas de zero.
 
 ## Obter os microdados
 
@@ -124,6 +128,7 @@ O pacote pode ser grande. Não o envie ao GitHub nem altere o arquivo original. 
 - [`docs/levantamento_inicial.md`](docs/levantamento_inicial.md): levantamento inicial do ambiente e da fonte de dados.
 - [`docs/estrutura_microdados_2025.md`](docs/estrutura_microdados_2025.md): estrutura, granularidade, integridade e alertas da primeira inspeção do pacote 2025.
 - [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md): consulta da população estimada do IBGE e validação dos códigos municipais.
+- [`notebooks/01_exploracao_2025.ipynb`](notebooks/01_exploracao_2025.ipynb): perfil inicial das tabelas de escola, matrícula e docente.
 
 ## Licença e uso dos dados
 

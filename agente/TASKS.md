@@ -73,12 +73,12 @@ Utilize os seguintes status:
 
 **Objetivo:** desenvolver o processo de preparação dos dados utilizando Python.
 
-- [ ] Criar notebooks para exploração dos dados.
-- [ ] Carregar os arquivos do INEP utilizando Pandas.
-- [ ] Investigar valores ausentes.
-- [ ] Identificar registros duplicados.
-- [ ] Verificar inconsistências nos códigos municipais.
-- [ ] Verificar inconsistências nos identificadores das escolas.
+- [x] Criar notebook para exploração inicial dos dados de 2025.
+- [x] Carregar as seis tabelas do INEP utilizando Pandas para perfil de chaves e cobertura.
+- [x] Investigar valores ausentes nos campos geográficos, de infraestrutura e de matrícula inicialmente selecionados.
+- [/] Verificar duplicidades de chaves de escola e a granularidade escola-curso técnico; a verificação de linhas completas fica para após a seleção de variáveis.
+- [x] Verificar e documentar rótulos geográficos ausentes; códigos do Maranhão foram validados na Etapa 2.
+- [x] Verificar identificadores de escola e correspondência das tabelas relacionadas com a tabela de escolas.
 - [ ] Analisar os tipos de dados das colunas.
 - [ ] Selecionar as variáveis relevantes para o projeto.
 - [ ] Filtrar os registros referentes aos municípios do Maranhão.
@@ -215,6 +215,7 @@ Tabelas de fatos:
 - [x] Obter os microdados do Censo Escolar 2025 e validar os hashes MD5.
 - [x] Analisar inicialmente a estrutura dos arquivos e o dicionário oficial do INEP.
 - [x] Identificar a fonte complementar do IBGE e validar a compatibilidade dos códigos municipais.
+- [x] Criar e executar o notebook de exploração inicial; registrar os achados estruturais e de qualidade.
 
 **Importante:** nenhuma etapa de ETL, banco de dados ou dashboard deve ser considerada implementada até que o trabalho correspondente seja efetivamente realizado.
 

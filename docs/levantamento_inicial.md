@@ -31,6 +31,10 @@ Há uma divergência a investigar antes de usar `QT_DOC_BAS_ESPEC_BIL_SURDOS`: o
 
 Os detalhes, contagens por tabela e variáveis de interesse estão em [`estrutura_microdados_2025.md`](estrutura_microdados_2025.md). Esta inspeção é inicial; não representa um ETL nem validação exaustiva de todas as variáveis.
 
+## Exploração inicial com Pandas
+
+O notebook [`01_exploracao_2025.ipynb`](../notebooks/01_exploracao_2025.ipynb) foi executado com sucesso no ambiente `.venv`. A leitura de chaves nas seis tabelas não encontrou identificadores vazios nem chaves sem correspondência na tabela de escolas. Foi identificado um registro nacional com rótulos geográficos vazios em cinco tabelas; seus códigos indicam que não pertence ao Maranhão. No recorte maranhense, a análise também confirmou 96 escolas em atividade sem linha na tabela de matrículas. As ocorrências estão documentadas e não foram imputadas.
+
 ## Fonte complementar do IBGE
 
 A população residente estimada de 2025 na tabela SIDRA 6579 foi consultada por município. Os 217 códigos do Maranhão coincidem com os códigos `CO_MUNICIPIO` do INEP. A fonte e os limites de uso estão documentados em [`compatibilidade_ibge_2025.md`](compatibilidade_ibge_2025.md). A consulta não foi salva como arquivo bruto local.
