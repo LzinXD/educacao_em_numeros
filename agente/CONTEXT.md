@@ -449,7 +449,7 @@ O projeto será considerado concluído quando:
 
 ## 14. Estado atual do projeto
 
-**Status:** Preparação e obtenção das fontes concluídas; exploração e tratamento inicial em andamento.
+**Status:** Etapa 3 concluída para a seleção inicial de Escola, Matrícula e Docente; próxima etapa é modelar o armazenamento.
 
 **Decisões já definidas:**
 - Tema: diagnóstico da educação básica no Maranhão.
@@ -470,14 +470,15 @@ O projeto será considerado concluído quando:
 - Compatibilidade dos códigos municipais do Maranhão entre o INEP e o SIDRA (217 de 217), documentada em `docs/compatibilidade_ibge_2025.md`.
 - Notebook inicial com Pandas executado em `notebooks/01_exploracao_2025.ipynb`; identificadores e relações entre tabelas foram perfilados sem alterar os dados brutos.
 - Um registro fora do Maranhão tem rótulos geográficos vazios em cinco tabelas, embora os códigos estejam presentes; o caso foi documentado e não imputado.
+- Seleção inicial de variáveis para escola, matrícula e docente aprovada para o piloto e documentada em `docs/variaveis_candidatas_2025.md`.
+- ETL inicial executado para as três tabelas aprovadas, com hashes de entrada revalidados, resultados em `data/processed/inep/2025/` e testes unitários aprovados.
 
 **Ainda não concluído:**
-- Seleção definitiva das variáveis.
-- Investigação da divergência de documentação em `QT_DOC_BAS_ESPEC_BIL_SURDOS`.
+- Esclarecimento oficial da divergência de documentação em `QT_DOC_BAS_ESPEC_BIL_SURDOS`; a variável está excluída da seleção inicial.
 - Avaliação exaustiva da qualidade e dos valores das variáveis.
 - Verificação dos períodos de referência antes de combinar estimativas populacionais do IBGE com indicadores do Censo Escolar.
 - Modelagem física do banco.
-- Implementação do ETL.
+- Integração futura das tabelas de turma, gestor e cursos técnicos ao ETL.
 - Criação do dashboard.
 
 A IA deverá respeitar esse estado e não afirmar que alguma dessas tarefas já foi executada.
@@ -486,10 +487,10 @@ A IA deverá respeitar esse estado e não afirmar que alguma dessas tarefas já 
 
 ## 15. Primeira tarefa da IA
 
-Continuar a Fase 1: exploração dos dados de 2025.
+Iniciar a Etapa 4: modelagem e implementação do banco de dados.
 
-O pacote oficial foi obtido, validado por hash e inspecionado inicialmente. A próxima atividade é aprofundar a validação das variáveis relevantes e resolver as divergências de documentação antes de definir a seleção final e iniciar o ETL.
+O ETL inicial foi executado para Escola, Matrícula e Docente. A próxima atividade é definir requisitos de armazenamento, entidades, relacionamentos e granularidades usando os dados processados e as limitações documentadas.
 
-O objetivo imediato é descobrir quais campos serão necessários para investigar escolas, matrículas e infraestrutura nos municípios do Maranhão.
+O objetivo imediato é definir os requisitos de armazenamento, as entidades, os relacionamentos e a granularidade das tabelas a partir das três saídas processadas e suas limitações.
 
-**Não começar criando o banco de dados. Primeiro compreender os dados disponíveis.**
+**Documentar e revisar o modelo antes de criar as tabelas físicas.**

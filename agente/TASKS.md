@@ -69,24 +69,24 @@ Utilize os seguintes status:
 
 ---
 
-## 5. Etapa 3 !: Exploração e tratamento dos dados
+## 5. Etapa 3 !: c
 
 **Objetivo:** desenvolver o processo de preparação dos dados utilizando Python.
 
 - [x] Criar notebook para exploração inicial dos dados de 2025.
 - [x] Carregar as seis tabelas do INEP utilizando Pandas para perfil de chaves e cobertura.
 - [x] Investigar valores ausentes nos campos geográficos, de infraestrutura e de matrícula inicialmente selecionados.
-- [/] Verificar duplicidades de chaves de escola e a granularidade escola-curso técnico; a verificação de linhas completas fica para após a seleção de variáveis.
+- [x] Verificar duplicidades dentro da granularidade: `CO_ENTIDADE` nas tabelas por escola e escola + curso na tabela de cursos técnicos.
 - [x] Verificar e documentar rótulos geográficos ausentes; códigos do Maranhão foram validados na Etapa 2.
 - [x] Verificar identificadores de escola e correspondência das tabelas relacionadas com a tabela de escolas.
-- [ ] Analisar os tipos de dados das colunas.
-- [ ] Selecionar as variáveis relevantes para o projeto.
-- [ ] Filtrar os registros referentes aos municípios do Maranhão.
-- [ ] Documentar as regras de limpeza e transformação.
-- [ ] Criar scripts Python para automatizar o tratamento.
-- [ ] Exportar os dados tratados para a etapa de armazenamento.
+- [x] Conferir no dicionário e perfilar no CSV os tipos e valores dos campos da lista preliminar.
+- [x] Definir e documentar a seleção inicial de variáveis para escola, matrícula e docente.
+- [x] Filtrar os registros referentes aos municípios do Maranhão nas tabelas da seleção inicial.
+- [x] Documentar as regras de limpeza e transformação para a seleção inicial.
+- [x] Criar scripts Python para automatizar o tratamento das tabelas de escola, matrícula e docente.
+- [x] Exportar os dados tratados para `data/processed/inep/2025/` e validar o manifesto de execução.
 
-**Critério de conclusão:** dados tratados, regras documentadas e processo de transformação reproduzível.
+**Critério de conclusão:** seleção inicial aprovada, dados das três tabelas do piloto tratados, regras documentadas e processo validado e reproduzível. **Concluída para o escopo inicial.** As tabelas fora do escopo inicial permanecem preservadas para uma iteração posterior.
 
 ---
 
@@ -207,7 +207,7 @@ Tabelas de fatos:
 
 ## 11. Situação atual do projeto
 
-**Fase atual:** Etapa 3 — exploração e tratamento dos dados.
+**Fase atual:** Etapa 3 concluída para a seleção inicial aprovada; próxima etapa é modelagem do banco.
 
 **Tarefa prioritária:**
 
@@ -216,6 +216,8 @@ Tabelas de fatos:
 - [x] Analisar inicialmente a estrutura dos arquivos e o dicionário oficial do INEP.
 - [x] Identificar a fonte complementar do IBGE e validar a compatibilidade dos códigos municipais.
 - [x] Criar e executar o notebook de exploração inicial; registrar os achados estruturais e de qualidade.
+- [x] Registrar a seleção inicial aprovada de variáveis para escola, matrícula e docente.
+- [x] Implementar e executar o ETL inicial com saídas e manifesto validados.
 
 **Importante:** nenhuma etapa de ETL, banco de dados ou dashboard deve ser considerada implementada até que o trabalho correspondente seja efetivamente realizado.
 
@@ -223,6 +225,6 @@ Tabelas de fatos:
 
 ## 12. Próximo objetivo
 
-Investigar as divergências identificadas entre o dicionário e os arquivos, aprofundar a avaliação de qualidade, definir as variáveis do piloto e verificar a compatibilidade dos períodos de referência do IBGE antes de implementar o ETL.
+Iniciar a Etapa 4: definir requisitos e granularidades do armazenamento PostgreSQL usando os arquivos processados e as documentações das fontes.
 
-A primeira entrega técnica de estrutura está registrada em `docs/estrutura_microdados_2025.md`. A próxima entrega deverá consolidar a seleção de variáveis, as regras de tratamento e a validação dos dados do Maranhão.
+O ETL inicial e seus resultados estão em `src/etl/process_censo_2025.py`, `data/processed/inep/2025/` e `docs/etl_censo_2025.md`. Não iniciar a modelagem física antes de documentar as entidades, relacionamentos e granularidades.

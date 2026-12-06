@@ -56,7 +56,7 @@ A escolha de 2025 como piloto está registrada em [`agente/DECISIONS.md`](agente
 
 ## Estado atual
 
-O pacote oficial de 2025 foi extraído em `data/raw/inep/microdados_censo_escolar_2025_v2/`; os seis hashes MD5 conferem com o manifesto do INEP. A estrutura e o dicionário passaram por uma inspeção inicial, registrada em [`docs/estrutura_microdados_2025.md`](docs/estrutura_microdados_2025.md). A seleção definitiva das variáveis e o tratamento ainda estão pendentes; ETL, banco de dados, análises e dashboard não foram implementados.
+O pacote oficial de 2025 foi extraído em `data/raw/inep/microdados_censo_escolar_2025_v2/`; os seis hashes MD5 conferem com o manifesto do INEP. A estrutura e o dicionário foram inspecionados, e a seleção inicial para Escola, Matrícula e Docente foi aprovada. O ETL inicial foi executado para essas três tabelas e exportou arquivos tratados para o Maranhão. PostgreSQL, análises SQL e dashboard ainda não foram implementados.
 
 A fonte do IBGE foi verificada: os 217 códigos municipais retornados pela consulta SIDRA para 2025 coincidem com os 217 códigos do Maranhão no INEP. A população total fica restrita à contextualização; não será usada como denominador para taxas de escolarização. Os períodos de referência também serão verificados antes de combinar valores nas análises. Detalhes e limitações em [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md).
 
@@ -82,6 +82,19 @@ Dependências atualmente testadas: pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2 
 ## Exploração inicial
 
 O notebook [`notebooks/01_exploracao_2025.ipynb`](notebooks/01_exploracao_2025.ipynb) perfila chaves, ausências e variáveis selecionadas nas tabelas de escola, matrícula e docente. Para executá-lo no VS Code, abra-o a partir da pasta do projeto e selecione o interpretador Python de `.venv`. Ele lê arquivos em `data/raw/` sem alterá-los; campos vazios e escolas sem linha de matrícula são mantidos como situações distintas de zero.
+
+A seleção inicial aprovada está em [`docs/variaveis_candidatas_2025.md`](docs/variaveis_candidatas_2025.md); eventuais mudanças nos campos devem ser justificadas e registradas.
+
+## ETL inicial
+
+O ETL está em [`src/etl/process_censo_2025.py`](src/etl/process_censo_2025.py). Ele valida os hashes MD5 das fontes selecionadas, filtra o Maranhão, preserva códigos como texto, mantém ausências sem imputação e grava as tabelas separadamente em `data/processed/inep/2025/`. O manifesto contém contagens e verificações da execução.
+
+```powershell
+.\.venv\Scripts\python.exe src/etl/process_censo_2025.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+As regras, saídas e limitações estão em [`docs/etl_censo_2025.md`](docs/etl_censo_2025.md). Para substituir saídas já existentes, execute o ETL com `--overwrite`.
 
 ## Obter os microdados
 
@@ -128,6 +141,9 @@ O pacote pode ser grande. Não o envie ao GitHub nem altere o arquivo original. 
 - [`docs/levantamento_inicial.md`](docs/levantamento_inicial.md): levantamento inicial do ambiente e da fonte de dados.
 - [`docs/estrutura_microdados_2025.md`](docs/estrutura_microdados_2025.md): estrutura, granularidade, integridade e alertas da primeira inspeção do pacote 2025.
 - [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md): consulta da população estimada do IBGE e validação dos códigos municipais.
+- [`docs/variaveis_candidatas_2025.md`](docs/variaveis_candidatas_2025.md): seleção inicial aprovada para escola, matrícula e docente.
+- [`docs/etl_censo_2025.md`](docs/etl_censo_2025.md): regras, saídas e validações do ETL inicial.
+- [`src/etl/process_censo_2025.py`](src/etl/process_censo_2025.py): execução reproduzível do ETL inicial.
 - [`notebooks/01_exploracao_2025.ipynb`](notebooks/01_exploracao_2025.ipynb): perfil inicial das tabelas de escola, matrícula e docente.
 
 ## Licença e uso dos dados

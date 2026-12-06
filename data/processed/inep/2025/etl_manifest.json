@@ -1,0 +1,123 @@
+{
+  "reference_year": 2025,
+  "state": "MA",
+  "state_code": "21",
+  "source_encoding": "cp1252",
+  "source_separator": ";",
+  "source_directory": "data/raw/inep/microdados_censo_escolar_2025_v2/dados",
+  "output_directory": "data/processed/inep/2025",
+  "verified_source_md5": {
+    "Tabela_Escola_2025_V2.csv": "7B0D5882B39619F138FC01ED7ABEA9B0",
+    "Tabela_Matricula_2025_V2.csv": "E2D61B36F4838284CC4516F6F9793804",
+    "Tabela_Docente_2025_V2.csv": "F70E318B302F9950AB4E8CD05EFE1291"
+  },
+  "missing_values_policy": "Preserve as null; do not replace absent rows or blanks with zero.",
+  "tables": {
+    "escola": {
+      "source_rows": 214192,
+      "rows_ma": 13226,
+      "rows_excluded_outside_ma": 200966,
+      "rows_blank_sg_uf_in_source": 1,
+      "municipalities_ma": 217,
+      "schools_ma": 13226,
+      "duplicate_CO_ENTIDADE": 0,
+      "school_status_counts": {
+        "1": 11219,
+        "2": 1847,
+        "3": 160
+      },
+      "rows_with_any_missing_infrastructure": 2007,
+      "active_MA_schools_without_matricula_row": 96,
+      "active_MA_schools_without_docente_row": 96
+    },
+    "matricula": {
+      "source_rows": 178766,
+      "rows_ma": 11123,
+      "rows_excluded_outside_ma": 167643,
+      "rows_blank_sg_uf_in_source": 1,
+      "municipalities_ma": 217,
+      "schools_ma": 11123,
+      "duplicate_CO_ENTIDADE": 0,
+      "rows_with_missing_measures": 0
+    },
+    "docente": {
+      "source_rows": 178772,
+      "rows_ma": 11123,
+      "rows_excluded_outside_ma": 167649,
+      "rows_blank_sg_uf_in_source": 1,
+      "municipalities_ma": 217,
+      "schools_ma": 11123,
+      "duplicate_CO_ENTIDADE": 0,
+      "rows_with_missing_measures": 0
+    }
+  },
+  "generated_at_utc": "2026-12-06T21:07:42.588947+00:00",
+  "outputs": [
+    {
+      "file": "escolas_ma_2025.csv",
+      "rows": 13226,
+      "columns": [
+        "NU_ANO_CENSO",
+        "SG_UF",
+        "CO_UF",
+        "NO_MUNICIPIO",
+        "CO_MUNICIPIO",
+        "CO_ENTIDADE",
+        "CO_REDE",
+        "TP_DEPENDENCIA",
+        "TP_LOCALIZACAO",
+        "TP_SITUACAO_FUNCIONAMENTO",
+        "IN_AGUA_POTAVEL",
+        "IN_AGUA_REDE_PUBLICA",
+        "IN_AGUA_POCO_ARTESIANO",
+        "IN_AGUA_CACIMBA",
+        "IN_AGUA_FONTE_RIO",
+        "IN_AGUA_INEXISTENTE",
+        "IN_AGUA_CARRO_PIPA",
+        "IN_ENERGIA_REDE_PUBLICA",
+        "IN_ENERGIA_GERADOR_FOSSIL",
+        "IN_ENERGIA_RENOVAVEL",
+        "IN_ENERGIA_INEXISTENTE",
+        "IN_ESGOTO_REDE_PUBLICA",
+        "IN_ESGOTO_FOSSA_SEPTICA",
+        "IN_ESGOTO_FOSSA_COMUM",
+        "IN_ESGOTO_INEXISTENTE",
+        "IN_BIBLIOTECA_SALA_LEITURA",
+        "IN_LABORATORIO_INFORMATICA",
+        "IN_INTERNET"
+      ]
+    },
+    {
+      "file": "matriculas_ma_2025.csv",
+      "rows": 11123,
+      "columns": [
+        "NU_ANO_CENSO",
+        "SG_UF",
+        "CO_UF",
+        "NO_MUNICIPIO",
+        "CO_MUNICIPIO",
+        "CO_ENTIDADE",
+        "QT_MAT_BAS",
+        "QT_MAT_INF",
+        "QT_MAT_FUND",
+        "QT_MAT_MED",
+        "QT_MAT_PROF",
+        "QT_MAT_EJA",
+        "QT_MAT_ESP"
+      ]
+    },
+    {
+      "file": "docentes_ma_2025.csv",
+      "rows": 11123,
+      "columns": [
+        "NU_ANO_CENSO",
+        "SG_UF",
+        "CO_UF",
+        "NO_MUNICIPIO",
+        "CO_MUNICIPIO",
+        "CO_ENTIDADE",
+        "QT_DOC_BAS"
+      ]
+    }
+  ]
+}
