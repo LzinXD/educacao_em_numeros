@@ -60,16 +60,16 @@ Utilize os seguintes status:
 
 ### Fonte complementar: IBGE
 
-- [ ] Identificar conjuntos de dados do IBGE que possam complementar a análise.
-- [ ] Verificar a disponibilidade de informações populacionais por município.
-- [ ] Identificar os códigos municipais utilizados pelo IBGE.
-- [ ] Verificar a compatibilidade dos dados com o Censo Escolar.
+- [x] Identificar a tabela SIDRA 6579 como fonte complementar de população residente estimada.
+- [x] Verificar a disponibilidade de estimativas populacionais por município para 2025.
+- [x] Identificar os códigos municipais utilizados pelo IBGE na resposta SIDRA (`D1C`).
+- [x] Comparar os códigos municipais e validar correspondência completa com o Censo Escolar no Maranhão.
 
 **Critério de conclusão:** fontes identificadas, arquivos obtidos e estrutura dos dados documentada.
 
 ---
 
-## 5. Etapa 3: Exploração e tratamento dos dados
+## 5. Etapa 3 !: Exploração e tratamento dos dados
 
 **Objetivo:** desenvolver o processo de preparação dos dados utilizando Python.
 
@@ -90,7 +90,7 @@ Utilize os seguintes status:
 
 ---
 
-## 6. Etapa 4: Modelagem e implementação do banco de dados
+## 6. Etapa 4 !: Modelagem e implementação do banco de dados
 
 **Objetivo:** desenvolver um Data Warehouse utilizando PostgreSQL.
 
@@ -128,7 +128,7 @@ Tabelas de fatos:
 
 ---
 
-## 7. Etapa 5: Análises utilizando SQL
+## 7. Etapa 5 !: Análises utilizando SQL
 
 **Objetivo:** extrair informações relevantes do banco de dados.
 
@@ -147,7 +147,7 @@ Tabelas de fatos:
 
 ---
 
-## 8. Etapa 6: Visualização dos dados com Power BI
+## 8. Etapa 6 !: Visualização dos dados com Power BI
 
 **Objetivo:** desenvolver um painel interativo para apresentar os resultados.
 
@@ -207,13 +207,14 @@ Tabelas de fatos:
 
 ## 11. Situação atual do projeto
 
-**Fase atual:** exploração inicial dos dados.
+**Fase atual:** Etapa 3 — exploração e tratamento dos dados.
 
 **Tarefa prioritária:**
 
 - [x] Preparar o ambiente de desenvolvimento.
 - [x] Obter os microdados do Censo Escolar 2025 e validar os hashes MD5.
 - [x] Analisar inicialmente a estrutura dos arquivos e o dicionário oficial do INEP.
+- [x] Identificar a fonte complementar do IBGE e validar a compatibilidade dos códigos municipais.
 
 **Importante:** nenhuma etapa de ETL, banco de dados ou dashboard deve ser considerada implementada até que o trabalho correspondente seja efetivamente realizado.
 
@@ -221,6 +222,6 @@ Tabelas de fatos:
 
 ## 12. Próximo objetivo
 
-Investigar as divergências identificadas entre o dicionário e os arquivos, aprofundar a avaliação de qualidade e definir as variáveis do piloto antes de iniciar o ETL.
+Investigar as divergências identificadas entre o dicionário e os arquivos, aprofundar a avaliação de qualidade, definir as variáveis do piloto e verificar a compatibilidade dos períodos de referência do IBGE antes de implementar o ETL.
 
 A primeira entrega técnica de estrutura está registrada em `docs/estrutura_microdados_2025.md`. A próxima entrega deverá consolidar a seleção de variáveis, as regras de tratamento e a validação dos dados do Maranhão.

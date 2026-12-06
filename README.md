@@ -39,7 +39,7 @@ Taxas que utilizem população como denominador só serão consideradas com uma 
 - **Período pretendido:** 2020 a 2025.
 - **Ano-piloto atual:** 2025.
 - **Fonte principal:** Censo Escolar do INEP.
-- **Fonte complementar planejada:** IBGE, mediante verificação de compatibilidade temporal e geográfica.
+- **Fonte complementar identificada:** população residente estimada do IBGE, SIDRA tabela 6579, variável 9324, ano 2025.
 
 A escolha de 2025 como piloto está registrada em [`agente/DECISIONS.md`](agente/DECISIONS.md). A integração com outros anos dependerá da análise das diferenças entre arquivos e dicionários anuais.
 
@@ -57,6 +57,8 @@ A escolha de 2025 como piloto está registrada em [`agente/DECISIONS.md`](agente
 ## Estado atual
 
 O pacote oficial de 2025 foi extraído em `data/raw/inep/microdados_censo_escolar_2025_v2/`; os seis hashes MD5 conferem com o manifesto do INEP. A estrutura e o dicionário passaram por uma inspeção inicial, registrada em [`docs/estrutura_microdados_2025.md`](docs/estrutura_microdados_2025.md). A seleção definitiva das variáveis e o tratamento ainda estão pendentes; ETL, banco de dados, análises e dashboard não foram implementados.
+
+A fonte do IBGE foi verificada: os 217 códigos municipais retornados pela consulta SIDRA para 2025 coincidem com os 217 códigos do Maranhão no INEP. A população total fica restrita à contextualização; não será usada como denominador para taxas de escolarização. Os períodos de referência também serão verificados antes de combinar valores nas análises. Detalhes e limitações em [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md).
 
 O download oficial deve ser salvo em `data/raw/inep/`. Os arquivos dessa pasta são ignorados pelo Git; os dados brutos devem permanecer locais e sem alterações.
 
@@ -121,6 +123,7 @@ O pacote pode ser grande. Não o envie ao GitHub nem altere o arquivo original. 
 - [`agente/DECISIONS.md`](agente/DECISIONS.md): histórico de decisões técnicas.
 - [`docs/levantamento_inicial.md`](docs/levantamento_inicial.md): levantamento inicial do ambiente e da fonte de dados.
 - [`docs/estrutura_microdados_2025.md`](docs/estrutura_microdados_2025.md): estrutura, granularidade, integridade e alertas da primeira inspeção do pacote 2025.
+- [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md): consulta da população estimada do IBGE e validação dos códigos municipais.
 
 ## Licença e uso dos dados
 

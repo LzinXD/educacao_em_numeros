@@ -136,6 +136,8 @@ Possíveis dados complementares:
 - Código de identificação dos municípios;
 - Indicadores demográficos.
 
+Para o piloto de 2025, foi identificada a tabela [SIDRA 6579 — População residente estimada](https://sidra.ibge.gov.br/tabela/6579), variável 9324. A resposta consultada para 2025 contém os códigos municipais `D1C`; os 217 códigos do Maranhão coincidem com os códigos `CO_MUNICIPIO` do Censo Escolar. A consulta e a validação estão documentadas em `docs/compatibilidade_ibge_2025.md`.
+
 O cruzamento com informações populacionais deverá ocorrer somente quando houver compatibilidade entre os períodos de referência e as unidades de análise.
 
 Não calcular taxas de escolarização utilizando a população total como denominador. Para essas taxas, será necessária uma população de referência adequada, como a população por faixa etária.
@@ -452,7 +454,7 @@ O projeto será considerado concluído quando:
 **Decisões já definidas:**
 - Tema: diagnóstico da educação básica no Maranhão.
 - Fonte principal: Censo Escolar do INEP.
-- Fonte complementar planejada: IBGE.
+- Fonte complementar identificada: população residente estimada do IBGE, SIDRA tabela 6579.
 - Banco de dados: PostgreSQL.
 - Linguagem de ETL: Python.
 - Análise: SQL.
@@ -465,11 +467,13 @@ O projeto será considerado concluído quando:
 - Ambiente Python e dependências iniciais.
 - Pacote oficial do Censo Escolar 2025, versão 2, extraído localmente; os hashes MD5 dos seis CSVs conferem com o manifesto do INEP.
 - Inventário inicial dos arquivos, campos geográficos, granularidade e algumas regras de qualidade, documentado em `docs/estrutura_microdados_2025.md`.
+- Compatibilidade dos códigos municipais do Maranhão entre o INEP e o SIDRA (217 de 217), documentada em `docs/compatibilidade_ibge_2025.md`.
 
 **Ainda não concluído:**
 - Seleção definitiva das variáveis.
 - Investigação da divergência de documentação em `QT_DOC_BAS_ESPEC_BIL_SURDOS`.
 - Avaliação exaustiva da qualidade e dos valores das variáveis.
+- Verificação dos períodos de referência antes de combinar estimativas populacionais do IBGE com indicadores do Censo Escolar.
 - Modelagem física do banco.
 - Implementação do ETL.
 - Criação do dashboard.
