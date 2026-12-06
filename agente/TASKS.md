@@ -1,0 +1,226 @@
+# TASKS.md
+# Educação em Números: Diagnóstico da Educação no Maranhão
+
+## 1. Objetivo deste documento
+
+Este documento define as tarefas e etapas de desenvolvimento do projeto Educação em Números.
+
+A IA agente deve utilizar este arquivo para identificar as atividades pendentes, acompanhar o progresso e executar as tarefas na ordem estabelecida.
+
+As tarefas devem ser atualizadas conforme o desenvolvimento do projeto.
+
+**Regra fundamental:** nenhuma tarefa deve ser considerada concluída sem que sua execução tenha sido realizada e validada.
+
+---
+
+## 2. Status das tarefas
+
+Utilize os seguintes status:
+
+- `[ ]` Pendente
+- `[/]` Em andamento
+- `[x]` Concluída
+- `[!]` Bloqueada
+
+---
+
+## 3. Etapa 1: Preparação do ambiente
+
+**Objetivo:** organizar o ambiente de desenvolvimento e preparar as ferramentas necessárias.
+
+- [x] Verificar a estrutura de pastas do projeto.
+- [x] Verificar se o Python está instalado e funcionando.
+- [x] Criar e configurar um ambiente virtual Python.
+- [x] Instalar as bibliotecas necessárias.
+- [x] Criar o arquivo `requirements.txt`.
+- [x] Configurar o Git e o repositório do projeto.
+- [x] Criar e revisar o arquivo `.gitignore`.
+- [x] Verificar se os arquivos de dados brutos estão protegidos contra envio indevido ao GitHub.
+
+**Critério de conclusão:** ambiente configurado, dependências registradas e estrutura do projeto organizada.
+
+---
+
+## 4. Etapa 2: Obtenção e exploração dos dados
+
+**Objetivo:** obter os dados oficiais e compreender sua estrutura antes de iniciar a modelagem do banco.
+
+### Fonte principal: INEP
+
+- [x] Localizar os microdados do Censo Escolar de 2024.
+- [ ] Baixar os arquivos oficiais.
+- [ ] Identificar os arquivos e documentos presentes no pacote.
+- [ ] Localizar o dicionário de dados.
+- [ ] Identificar as tabelas e os arquivos relevantes para o projeto.
+- [ ] Identificar as colunas relacionadas aos municípios do Maranhão.
+- [ ] Compreender os códigos de identificação dos municípios e das escolas.
+- [ ] Identificar informações sobre matrículas, docentes e infraestrutura.
+- [ ] Verificar os tipos de dados e os valores possíveis das variáveis.
+- [ ] Identificar possíveis problemas de qualidade dos dados.
+
+### Fonte complementar: IBGE
+
+- [ ] Identificar conjuntos de dados do IBGE que possam complementar a análise.
+- [ ] Verificar a disponibilidade de informações populacionais por município.
+- [ ] Identificar os códigos municipais utilizados pelo IBGE.
+- [ ] Verificar a compatibilidade dos dados com o Censo Escolar.
+
+**Critério de conclusão:** fontes identificadas, arquivos obtidos e estrutura dos dados documentada.
+
+---
+
+## 5. Etapa 3: Exploração e tratamento dos dados
+
+**Objetivo:** desenvolver o processo de preparação dos dados utilizando Python.
+
+- [ ] Criar notebooks para exploração dos dados.
+- [ ] Carregar os arquivos do INEP utilizando Pandas.
+- [ ] Investigar valores ausentes.
+- [ ] Identificar registros duplicados.
+- [ ] Verificar inconsistências nos códigos municipais.
+- [ ] Verificar inconsistências nos identificadores das escolas.
+- [ ] Analisar os tipos de dados das colunas.
+- [ ] Selecionar as variáveis relevantes para o projeto.
+- [ ] Filtrar os registros referentes aos municípios do Maranhão.
+- [ ] Documentar as regras de limpeza e transformação.
+- [ ] Criar scripts Python para automatizar o tratamento.
+- [ ] Exportar os dados tratados para a etapa de armazenamento.
+
+**Critério de conclusão:** dados tratados, regras documentadas e processo de transformação reproduzível.
+
+---
+
+## 6. Etapa 4: Modelagem e implementação do banco de dados
+
+**Objetivo:** desenvolver um Data Warehouse utilizando PostgreSQL.
+
+- [ ] Definir os requisitos de armazenamento.
+- [ ] Identificar as entidades e os relacionamentos necessários.
+- [ ] Definir a granularidade das tabelas de fatos.
+- [ ] Projetar o modelo dimensional.
+- [ ] Criar o diagrama entidade-relacionamento ou modelo dimensional.
+- [ ] Definir as dimensões.
+- [ ] Definir as tabelas de fatos.
+- [ ] Criar o banco de dados PostgreSQL.
+- [ ] Implementar as tabelas utilizando SQL.
+- [ ] Definir chaves primárias e estrangeiras.
+- [ ] Definir restrições de integridade.
+- [ ] Criar índices quando necessário.
+- [ ] Testar a integridade dos dados carregados.
+
+**Modelo inicial sugerido:**
+
+Dimensões:
+- `dim_tempo`
+- `dim_municipio`
+- `dim_escola`
+- `dim_rede_ensino`
+- `dim_etapa_ensino`
+
+Tabelas de fatos:
+- `fato_matriculas`
+- `fato_infraestrutura`
+- `fato_docentes`
+
+**Atenção:** esse modelo é uma proposta inicial. A estrutura definitiva deverá ser definida após a análise dos microdados e de seus dicionários oficiais.
+
+**Critério de conclusão:** banco implementado, tabelas criadas e integridade dos dados validada.
+
+---
+
+## 7. Etapa 5: Análises utilizando SQL
+
+**Objetivo:** extrair informações relevantes do banco de dados.
+
+- [ ] Calcular o total de escolas por município.
+- [ ] Analisar a distribuição de matrículas por município.
+- [ ] Comparar matrículas por etapa de ensino.
+- [ ] Comparar escolas públicas e privadas.
+- [ ] Analisar a distribuição de docentes.
+- [ ] Calcular indicadores de infraestrutura escolar.
+- [ ] Identificar municípios com maiores e menores indicadores.
+- [ ] Comparar diferenças entre municípios.
+- [ ] Analisar a evolução dos indicadores quando houver dados anuais comparáveis.
+- [ ] Documentar as consultas SQL utilizadas.
+
+**Critério de conclusão:** consultas executadas e resultados documentados.
+
+---
+
+## 8. Etapa 6: Visualização dos dados com Power BI
+
+**Objetivo:** desenvolver um painel interativo para apresentar os resultados.
+
+- [ ] Definir os indicadores principais do dashboard.
+- [ ] Conectar o Power BI ao banco PostgreSQL.
+- [ ] Organizar o modelo de dados no Power BI.
+- [ ] Criar medidas e indicadores.
+- [ ] Desenvolver visualizações por município.
+- [ ] Criar comparações entre redes de ensino.
+- [ ] Criar visualizações sobre infraestrutura escolar.
+- [ ] Desenvolver filtros por município, ano e etapa de ensino.
+- [ ] Revisar a consistência dos números apresentados.
+- [ ] Documentar as principais descobertas.
+
+**Critério de conclusão:** dashboard funcional, interativo e com indicadores validados.
+
+---
+
+## 9. Etapa 7: Documentação e publicação
+
+**Objetivo:** preparar o projeto para apresentação em portfólio.
+
+- [ ] Criar o README.md.
+- [ ] Documentar o problema que o projeto pretende investigar.
+- [ ] Documentar as fontes de dados utilizadas.
+- [ ] Explicar a arquitetura desenvolvida.
+- [ ] Documentar o processo de ETL.
+- [ ] Apresentar o modelo do banco de dados.
+- [ ] Documentar as principais consultas SQL.
+- [ ] Adicionar imagens do dashboard.
+- [ ] Registrar os principais resultados encontrados.
+- [ ] Revisar o repositório antes da publicação.
+- [ ] Publicar o projeto no GitHub.
+
+**Critério de conclusão:** repositório organizado, documentado e pronto para ser apresentado como projeto de portfólio.
+
+---
+
+## 10. Regras de execução para a IA agente
+
+1. Execute as tarefas preferencialmente na ordem estabelecida.
+2. Não avance para uma etapa que dependa de outra ainda não concluída.
+3. Antes de modificar arquivos existentes, analise seu conteúdo.
+4. Não invente nomes de colunas, tabelas ou informações dos conjuntos de dados.
+5. Consulte os dicionários oficiais antes de interpretar variáveis.
+6. Não substitua valores ausentes por zero sem justificativa.
+7. Preserve os dados brutos, evitando alterações nos arquivos originais.
+8. Utilize código organizado, reutilizável e documentado.
+9. Sempre que possível, crie testes para validar as transformações.
+10. Explique o objetivo dos códigos e das decisões técnicas.
+11. Não instale dependências desnecessárias.
+12. Não considere uma tarefa concluída sem apresentar evidências de validação.
+13. Atualize este arquivo após concluir ou bloquear uma tarefa.
+14. Quando encontrar um problema, explique sua causa e proponha uma solução antes de realizar alterações importantes.
+
+---
+
+## 11. Situação atual do projeto
+
+**Fase atual:** planejamento e preparação.
+
+**Tarefa prioritária:**
+
+- [x] Preparar o ambiente de desenvolvimento.
+- [ ] Obter os microdados do Censo Escolar 2024.
+- [ ] Analisar os arquivos e o dicionário oficial do INEP.
+
+**Importante:** nenhuma etapa de ETL, banco de dados ou dashboard deve ser considerada implementada até que o trabalho correspondente seja efetivamente realizado.
+
+---
+
+## 12. Próximo objetivo
+
+Concluir a preparação do ambiente e iniciar a exploração dos microdados do Censo Escolar 2024.
+
+A primeira entrega técnica deverá ser um levantamento documentado da estrutura dos dados, identificando os arquivos, as variáveis relevantes e os possíveis desafios de tratamento.
