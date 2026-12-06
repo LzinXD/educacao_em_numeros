@@ -66,7 +66,7 @@ Todos os municípios do estado do Maranhão.
 
 Período pretendido: 2020 a 2025.
 
-A implementação deverá começar com um projeto-piloto utilizando os dados de 2024. Após validar o processo de extração, transformação e carga, o pipeline será adaptado para os demais anos.
+A implementação deverá começar com um projeto-piloto utilizando os dados de 2025. Após validar o processo de extração, transformação e carga, o pipeline será adaptado para os demais anos.
 
 É necessário verificar as diferenças de estrutura e documentação entre as edições anuais antes de integrar os dados.
 
@@ -385,7 +385,7 @@ Sempre preservar o trabalho existente e verificar o estado do repositório antes
 
 ### Fase 1 — Preparação e exploração
 - Preparar ambiente Python.
-- Obter os microdados do Censo Escolar 2024.
+- Obter os microdados do Censo Escolar 2025.
 - Extrair os arquivos.
 - Identificar o CSV principal.
 - Estudar o dicionário de variáveis.
@@ -447,7 +447,7 @@ O projeto será considerado concluído quando:
 
 ## 14. Estado atual do projeto
 
-**Status:** Planejamento e preparação.
+**Status:** Preparação concluída e exploração inicial dos microdados em andamento.
 
 **Decisões já definidas:**
 - Tema: diagnóstico da educação básica no Maranhão.
@@ -458,13 +458,18 @@ O projeto será considerado concluído quando:
 - Análise: SQL.
 - Visualização: Power BI.
 - Período pretendido: 2020 a 2025.
-- Primeiro ano de implementação: 2024.
+- Primeiro ano de implementação: 2025.
 - Abrangência: municípios do Maranhão.
 
-**Ainda não confirmado:**
-- Instalação e configuração do ambiente.
-- Download e inspeção dos microdados.
+**Já validado:**
+- Ambiente Python e dependências iniciais.
+- Pacote oficial do Censo Escolar 2025, versão 2, extraído localmente; os hashes MD5 dos seis CSVs conferem com o manifesto do INEP.
+- Inventário inicial dos arquivos, campos geográficos, granularidade e algumas regras de qualidade, documentado em `docs/estrutura_microdados_2025.md`.
+
+**Ainda não concluído:**
 - Seleção definitiva das variáveis.
+- Investigação da divergência de documentação em `QT_DOC_BAS_ESPEC_BIL_SURDOS`.
+- Avaliação exaustiva da qualidade e dos valores das variáveis.
 - Modelagem física do banco.
 - Implementação do ETL.
 - Criação do dashboard.
@@ -475,9 +480,9 @@ A IA deverá respeitar esse estado e não afirmar que alguma dessas tarefas já 
 
 ## 15. Primeira tarefa da IA
 
-Começar pela Fase 1: preparação e exploração dos dados.
+Continuar a Fase 1: exploração dos dados de 2025.
 
-A primeira atividade é orientar a obtenção dos microdados oficiais do Censo Escolar 2024, identificar a estrutura dos arquivos e analisar o dicionário de variáveis.
+O pacote oficial foi obtido, validado por hash e inspecionado inicialmente. A próxima atividade é aprofundar a validação das variáveis relevantes e resolver as divergências de documentação antes de definir a seleção final e iniciar o ETL.
 
 O objetivo imediato é descobrir quais campos serão necessários para investigar escolas, matrículas e infraestrutura nos municípios do Maranhão.
 

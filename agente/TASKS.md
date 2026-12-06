@@ -47,16 +47,16 @@ Utilize os seguintes status:
 
 ### Fonte principal: INEP
 
-- [x] Localizar os microdados do Censo Escolar de 2024.
-- [ ] Baixar os arquivos oficiais.
-- [ ] Identificar os arquivos e documentos presentes no pacote.
-- [ ] Localizar o dicionário de dados.
-- [ ] Identificar as tabelas e os arquivos relevantes para o projeto.
-- [ ] Identificar as colunas relacionadas aos municípios do Maranhão.
-- [ ] Compreender os códigos de identificação dos municípios e das escolas.
-- [ ] Identificar informações sobre matrículas, docentes e infraestrutura.
-- [ ] Verificar os tipos de dados e os valores possíveis das variáveis.
-- [ ] Identificar possíveis problemas de qualidade dos dados.
+- [x] Localizar os microdados do Censo Escolar de 2025.
+- [x] Baixar os arquivos oficiais e validar seus hashes MD5.
+- [x] Identificar os arquivos e documentos presentes no pacote.
+- [x] Localizar o dicionário de dados.
+- [x] Identificar as tabelas e os arquivos relevantes para o projeto.
+- [x] Identificar as colunas relacionadas aos municípios do Maranhão.
+- [x] Compreender os códigos de identificação dos municípios e das escolas.
+- [x] Identificar informações sobre matrículas, docentes e infraestrutura.
+- [x] Verificar no dicionário os tipos e valores possíveis dos campos inicialmente relevantes.
+- [x] Identificar e documentar possíveis problemas de qualidade dos dados.
 
 ### Fonte complementar: IBGE
 
@@ -170,9 +170,9 @@ Tabelas de fatos:
 
 **Objetivo:** preparar o projeto para apresentação em portfólio.
 
-- [ ] Criar o README.md.
-- [ ] Documentar o problema que o projeto pretende investigar.
-- [ ] Documentar as fontes de dados utilizadas.
+- [x] Criar o README.md.
+- [x] Documentar o problema que o projeto pretende investigar.
+- [x] Documentar as fontes de dados utilizadas.
 - [ ] Explicar a arquitetura desenvolvida.
 - [ ] Documentar o processo de ETL.
 - [ ] Apresentar o modelo do banco de dados.
@@ -207,13 +207,13 @@ Tabelas de fatos:
 
 ## 11. Situação atual do projeto
 
-**Fase atual:** planejamento e preparação.
+**Fase atual:** exploração inicial dos dados.
 
 **Tarefa prioritária:**
 
 - [x] Preparar o ambiente de desenvolvimento.
-- [ ] Obter os microdados do Censo Escolar 2024.
-- [ ] Analisar os arquivos e o dicionário oficial do INEP.
+- [x] Obter os microdados do Censo Escolar 2025 e validar os hashes MD5.
+- [x] Analisar inicialmente a estrutura dos arquivos e o dicionário oficial do INEP.
 
 **Importante:** nenhuma etapa de ETL, banco de dados ou dashboard deve ser considerada implementada até que o trabalho correspondente seja efetivamente realizado.
 
@@ -221,6 +221,6 @@ Tabelas de fatos:
 
 ## 12. Próximo objetivo
 
-Concluir a preparação do ambiente e iniciar a exploração dos microdados do Censo Escolar 2024.
+Investigar as divergências identificadas entre o dicionário e os arquivos, aprofundar a avaliação de qualidade e definir as variáveis do piloto antes de iniciar o ETL.
 
-A primeira entrega técnica deverá ser um levantamento documentado da estrutura dos dados, identificando os arquivos, as variáveis relevantes e os possíveis desafios de tratamento.
+A primeira entrega técnica de estrutura está registrada em `docs/estrutura_microdados_2025.md`. A próxima entrega deverá consolidar a seleção de variáveis, as regras de tratamento e a validação dos dados do Maranhão.

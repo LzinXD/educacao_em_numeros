@@ -1,33 +1,32 @@
 # Levantamento inicial do projeto
 
 **Data:** 06/12/2026  
-**Escopo:** preparação do ambiente e identificação da fonte do Censo Escolar 2024.
+**Escopo:** ambiente, obtenção e primeira inspeção estrutural dos microdados do Censo Escolar 2025.
 
 ## Ambiente
 
-- Python 3.14.7 instalado e executável.
-- Ambiente virtual criado em `.venv/`.
-- Dependências instaladas e importadas com sucesso:
-  - pandas 3.1.2
-  - NumPy 2.5.5
-  - Matplotlib 3.11.2
-- Dependências registradas em `requirements.txt`.
+- Python 3.14.7 e ambiente virtual `.venv/`.
+- Dependências instaladas e validadas: pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2 e openpyxl 3.1.5.
+- Requisitos registrados em `requirements.txt`.
 - Repositório Git local inicializado.
-- `.gitignore` criado. A validação com `git check-ignore` confirmou que arquivos em `data/raw/`, `.env` e `.venv/` são ignorados.
+- `.gitignore` validado para dados brutos, ambiente virtual, segredos e downloads temporários.
 
-## Fonte identificada
+## Fonte e pacote
 
-O portal oficial do INEP lista os microdados do Censo Escolar da Educação Básica 2024:
+- Fonte oficial: [Microdados do Censo Escolar — INEP](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar).
+- Ano-piloto: 2025.
+- Pacote extraído em `data/raw/inep/microdados_censo_escolar_2025_v2/`.
+- Manual do usuário: versão 2, julho de 2026.
+- Os seis arquivos CSV conferem com os hashes MD5 fornecidos pelo INEP.
 
-- Página do Censo Escolar: <https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar>
-- Pacote 2024: <https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip>
+## Primeiros achados
 
-## Situação da obtenção e análise
+O manual descreve CSV delimitado por ponto e vírgula e bases organizadas no nível do estabelecimento de ensino, relacionadas por `CO_ENTIDADE`. A leitura com UTF-8 falhou; a inspeção inicial foi possível usando Windows-1252 (`cp1252`). As colunas geográficas (`SG_UF`, `CO_UF`, `CO_MUNICIPIO`) e `CO_ENTIDADE` estão presentes nas seis tabelas; nos registros de MA, `CO_UF` é `21`.
 
-O pacote ainda não está disponível localmente. A tentativa de conexão ao servidor de download foi encerrada pelo host remoto (conexão resetada). Portanto, ainda não foi possível confirmar o conteúdo do ZIP, identificar os arquivos internos ou consultar o dicionário de variáveis.
+A tabela de cursos técnicos possui mais de uma linha por escola: a combinação `CO_ENTIDADE` + `CO_CURSO_EDUC_PROFISSIONAL` não apresentou duplicatas. Nas demais cinco tabelas, `CO_ENTIDADE` é único. Nenhuma chave das cinco tabelas relacionadas apresentou código de escola inexistente na tabela de escolas.
 
-Nenhuma coluna ou regra de interpretação foi inferida. A análise dos campos de escolas, matrículas e infraestrutura depende do acesso ao pacote e à documentação oficial nele contida.
+Na tabela de escolas, os indicadores de infraestrutura selecionados têm valores `0`/`1` nas escolas em atividade. Os valores em branco observados para esses campos correspondem às escolas paralisadas ou extintas; não devem ser convertidos automaticamente em zero. Além disso, 96 escolas maranhenses em atividade não possuem linha na tabela de matrículas. A ausência de linha não foi interpretada como matrícula zero.
 
-## Próximo passo
+Há uma divergência a investigar antes de usar `QT_DOC_BAS_ESPEC_BIL_SURDOS`: o dicionário marca que a variável não foi coletada em 2025, mas a coluna aparece no CSV de docentes com valores positivos em 5.422 registros. Ela não deve ser usada até que a documentação seja reconciliada.
 
-Obter o ZIP pela página oficial e colocá-lo em `data/raw/inep/`, sem alterar o arquivo original. Em seguida, inventariar o conteúdo do pacote e analisar o dicionário antes de escolher variáveis.
+Os detalhes, contagens por tabela e variáveis de interesse estão em [`estrutura_microdados_2025.md`](estrutura_microdados_2025.md). Esta inspeção é inicial; não representa um ETL nem validação exaustiva de todas as variáveis.
