@@ -449,7 +449,7 @@ O projeto será considerado concluído quando:
 
 ## 14. Estado atual do projeto
 
-**Status:** Etapa 3 concluída para a seleção inicial de Escola, Matrícula e Docente; próxima etapa é modelar o armazenamento.
+**Status:** Etapa 4 concluída para o piloto de 2025 (banco PostgreSQL `educacao_numeros` estruturado, populado e validado); próxima etapa é desenvolver as consultas analíticas em SQL (Etapa 5).
 
 **Decisões já definidas:**
 - Tema: diagnóstico da educação básica no Maranhão.
@@ -472,12 +472,13 @@ O projeto será considerado concluído quando:
 - Um registro fora do Maranhão tem rótulos geográficos vazios em cinco tabelas, embora os códigos estejam presentes; o caso foi documentado e não imputado.
 - Seleção inicial de variáveis para escola, matrícula e docente aprovada para o piloto e documentada em `docs/variaveis_candidatas_2025.md`.
 - ETL inicial executado para as três tabelas aprovadas, com hashes de entrada revalidados, resultados em `data/processed/inep/2025/` e testes unitários aprovados.
+- Modelagem dimensional documentada em `docs/modelo_dados.md`, scripts SQL (`sql/01_create_schemas.sql` a `sql/05_load_dw_2025.sql`) executados no banco PostgreSQL `educacao_numeros` e carga validada por `src/etl/load_postgres_2025.py` (13.226 escolas, 11.123 matrículas, 11.123 docentes, 217 municípios e preservação de 2.007 nulos de infraestrutura).
 
 **Ainda não concluído:**
 - Esclarecimento oficial da divergência de documentação em `QT_DOC_BAS_ESPEC_BIL_SURDOS`; a variável está excluída da seleção inicial.
 - Avaliação exaustiva da qualidade e dos valores das variáveis.
 - Verificação dos períodos de referência antes de combinar estimativas populacionais do IBGE com indicadores do Censo Escolar.
-- Modelagem física do banco.
+- Consultas analíticas em SQL (Etapa 5).
 - Integração futura das tabelas de turma, gestor e cursos técnicos ao ETL.
 - Criação do dashboard.
 
@@ -487,7 +488,7 @@ A IA deverá respeitar esse estado e não afirmar que alguma dessas tarefas já 
 
 ## 15. Primeira tarefa da IA
 
-Iniciar a Etapa 4: modelagem e implementação do banco de dados.
+Iniciar a Etapa 5: consultas analíticas em SQL sobre o Data Warehouse (`dw`) no PostgreSQL `educacao_numeros`.
 
 O ETL inicial foi executado para Escola, Matrícula e Docente. A próxima atividade é definir requisitos de armazenamento, entidades, relacionamentos e granularidades usando os dados processados e as limitações documentadas.
 

@@ -90,7 +90,7 @@ Utilize os seguintes status:
 
 ---
 
-## 6. Etapa 4 !: Modelagem e implementação do banco de dados
+## 6. Etapa 4 !: c
 
 **Objetivo:** desenvolver um Data Warehouse utilizando PostgreSQL.
 
@@ -101,12 +101,12 @@ Utilize os seguintes status:
 - [x] Criar o diagrama entidade-relacionamento ou modelo dimensional.
 - [x] Definir as dimensões.
 - [x] Definir as tabelas de fatos.
-- [!] Criar o banco de dados PostgreSQL. *(Bloqueada: PostgreSQL não encontrado instalado/em execução no ambiente local; scripts DDL prontos em `sql/` aguardando instância ativa.)*
-- [ ] Implementar as tabelas utilizando SQL. *(Scripts DDL criados em `sql/01_create_schemas.sql`, `sql/02_create_staging.sql` e `sql/03_create_dw.sql`; falta executar no PostgreSQL.)*
-- [ ] Definir chaves primárias e estrangeiras. *(Definidas em `sql/03_create_dw.sql`; falta executar no PostgreSQL.)*
-- [ ] Definir restrições de integridade. *(Definidas em `sql/03_create_dw.sql`; falta executar no PostgreSQL.)*
-- [ ] Criar índices quando necessário. *(Definidos em `sql/04_create_indexes.sql`; falta executar no PostgreSQL.)*
-- [ ] Testar a integridade dos dados carregados.
+- [x] Criar o banco de dados PostgreSQL.
+- [x] Implementar as tabelas utilizando SQL.
+- [x] Definir chaves primárias e estrangeiras.
+- [x] Definir restrições de integridade.
+- [x] Criar índices quando necessário.
+- [x] Testar a integridade dos dados carregados.
 
 **Modelo inicial sugerido:**
 
@@ -207,7 +207,7 @@ Tabelas de fatos:
 
 ## 11. Situação atual do projeto
 
-**Fase atual:** Etapa 3 concluída para a seleção inicial aprovada; próxima etapa é modelagem do banco.
+**Fase atual:** Etapa 4 concluída para o piloto de 2025; próxima etapa é iniciar as análises utilizando SQL (Etapa 5).
 
 **Tarefa prioritária:**
 
@@ -225,6 +225,6 @@ Tabelas de fatos:
 
 ## 12. Próximo objetivo
 
-Iniciar a Etapa 4: definir requisitos e granularidades do armazenamento PostgreSQL usando os arquivos processados e as documentações das fontes.
+Iniciar a Etapa 5: desenvolver e documentar as consultas analíticas em SQL sobre o schema `dw` do PostgreSQL (`educacao_numeros`).
 
-O ETL inicial e seus resultados estão em `src/etl/process_censo_2025.py`, `data/processed/inep/2025/` e `docs/etl_censo_2025.md`. Não iniciar a modelagem física antes de documentar as entidades, relacionamentos e granularidades.
+O modelo dimensional está documentado em `docs/modelo_dados.md`, os scripts SQL em `sql/01_create_schemas.sql` a `sql/05_load_dw_2025.sql` e o script de carga e validação em `src/etl/load_postgres_2025.py`.
