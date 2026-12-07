@@ -18,3 +18,6 @@ data/raw/*
 Thumbs.db
 .vscode/
 agente/DECISIONS.md
+
+# Dashboard local temporário (não versionar; Power BI segue como oficial no GitHub)
+local_dashboard/

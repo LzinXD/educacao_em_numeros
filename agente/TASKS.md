@@ -90,7 +90,7 @@ Utilize os seguintes status:
 
 ---
 
-## 6. Etapa 4 !: c
+## 6. Etapa 4 !: Modelagem e implementação do banco de dados
 
 **Objetivo:** desenvolver um Data Warehouse utilizando PostgreSQL.
 
@@ -132,16 +132,16 @@ Tabelas de fatos:
 
 **Objetivo:** extrair informações relevantes do banco de dados.
 
-- [ ] Calcular o total de escolas por município.
-- [ ] Analisar a distribuição de matrículas por município.
-- [ ] Comparar matrículas por etapa de ensino.
-- [ ] Comparar escolas públicas e privadas.
-- [ ] Analisar a distribuição de docentes.
-- [ ] Calcular indicadores de infraestrutura escolar.
-- [ ] Identificar municípios com maiores e menores indicadores.
-- [ ] Comparar diferenças entre municípios.
-- [ ] Analisar a evolução dos indicadores quando houver dados anuais comparáveis.
-- [ ] Documentar as consultas SQL utilizadas.
+- [x] Calcular o total de escolas por município.
+- [x] Analisar a distribuição de matrículas por município.
+- [x] Comparar matrículas por etapa de ensino.
+- [x] Comparar escolas públicas e privadas.
+- [x] Analisar a distribuição de docentes.
+- [x] Calcular indicadores de infraestrutura escolar.
+- [x] Identificar municípios com maiores e menores indicadores.
+- [x] Comparar diferenças entre municípios.
+- [ ] Analisar a evolução dos indicadores quando houver dados anuais comparáveis. *(Aguardando expansão do ETL para 2020–2024; piloto atual contém apenas 2025.)*
+- [x] Documentar as consultas SQL utilizadas.
 
 **Critério de conclusão:** consultas executadas e resultados documentados.
 
@@ -151,7 +151,7 @@ Tabelas de fatos:
 
 **Objetivo:** desenvolver um painel interativo para apresentar os resultados.
 
-- [ ] Definir os indicadores principais do dashboard.
+- [x] Definir os indicadores principais do dashboard. *(Documentados em `docs/guia_powerbi_2025.md` com medidas DAX e valores de referência.)*
 - [ ] Conectar o Power BI ao banco PostgreSQL.
 - [ ] Organizar o modelo de dados no Power BI.
 - [ ] Criar medidas e indicadores.
@@ -173,13 +173,13 @@ Tabelas de fatos:
 - [x] Criar o README.md.
 - [x] Documentar o problema que o projeto pretende investigar.
 - [x] Documentar as fontes de dados utilizadas.
-- [ ] Explicar a arquitetura desenvolvida.
-- [ ] Documentar o processo de ETL.
-- [ ] Apresentar o modelo do banco de dados.
-- [ ] Documentar as principais consultas SQL.
-- [ ] Adicionar imagens do dashboard.
-- [ ] Registrar os principais resultados encontrados.
-- [ ] Revisar o repositório antes da publicação.
+- [x] Explicar a arquitetura desenvolvida.
+- [x] Documentar o processo de ETL.
+- [x] Apresentar o modelo do banco de dados.
+- [x] Documentar as principais consultas SQL.
+- [ ] Adicionar imagens do dashboard. *(Aguardando finalização do `.pbix` no Power BI Desktop.)*
+- [x] Registrar os principais resultados encontrados.
+- [x] Revisar o repositório antes da publicação.
 - [ ] Publicar o projeto no GitHub.
 
 **Critério de conclusão:** repositório organizado, documentado e pronto para ser apresentado como projeto de portfólio.
@@ -207,7 +207,7 @@ Tabelas de fatos:
 
 ## 11. Situação atual do projeto
 
-**Fase atual:** Etapa 4 concluída para o piloto de 2025; próxima etapa é iniciar as análises utilizando SQL (Etapa 5).
+**Fase atual:** Etapa 5 concluída para o piloto de 2025 (restante apenas a análise de evolução temporal após carga de 2020–2024); próxima etapa é a visualização dos dados com Power BI (Etapa 6).
 
 **Tarefa prioritária:**
 
@@ -225,6 +225,6 @@ Tabelas de fatos:
 
 ## 12. Próximo objetivo
 
-Iniciar a Etapa 5: desenvolver e documentar as consultas analíticas em SQL sobre o schema `dw` do PostgreSQL (`educacao_numeros`).
+Iniciar a Etapa 6: conectar o Power BI ao PostgreSQL (`educacao_numeros`, schema `dw`), organizar o modelo de relacionamentos, criar medidas DAX e desenvolver os dashboards do piloto 2025.
 
-O modelo dimensional está documentado em `docs/modelo_dados.md`, os scripts SQL em `sql/01_create_schemas.sql` a `sql/05_load_dw_2025.sql` e o script de carga e validação em `src/etl/load_postgres_2025.py`.
+As consultas analíticas e os resultados de referência da Etapa 5 estão em `sql/06_analises_2025.sql` e `docs/analises_sql_2025.md`.

@@ -449,7 +449,7 @@ O projeto será considerado concluído quando:
 
 ## 14. Estado atual do projeto
 
-**Status:** Etapa 4 concluída para o piloto de 2025 (banco PostgreSQL `educacao_numeros` estruturado, populado e validado); próxima etapa é desenvolver as consultas analíticas em SQL (Etapa 5).
+**Status:** Etapa 5 concluída para o piloto de 2025 (consultas analíticas SQL executadas e documentadas); próxima etapa é a visualização no Power BI (Etapa 6).
 
 **Decisões já definidas:**
 - Tema: diagnóstico da educação básica no Maranhão.
@@ -473,14 +473,15 @@ O projeto será considerado concluído quando:
 - Seleção inicial de variáveis para escola, matrícula e docente aprovada para o piloto e documentada em `docs/variaveis_candidatas_2025.md`.
 - ETL inicial executado para as três tabelas aprovadas, com hashes de entrada revalidados, resultados em `data/processed/inep/2025/` e testes unitários aprovados.
 - Modelagem dimensional documentada em `docs/modelo_dados.md`, scripts SQL (`sql/01_create_schemas.sql` a `sql/05_load_dw_2025.sql`) executados no banco PostgreSQL `educacao_numeros` e carga validada por `src/etl/load_postgres_2025.py` (13.226 escolas, 11.123 matrículas, 11.123 docentes, 217 municípios e preservação de 2.007 nulos de infraestrutura).
+- Consultas analíticas SQL da Etapa 5 executadas sobre o `dw` em `sql/06_analises_2025.sql` e documentadas com resultados e limitações em `docs/analises_sql_2025.md`.
 
 **Ainda não concluído:**
 - Esclarecimento oficial da divergência de documentação em `QT_DOC_BAS_ESPEC_BIL_SURDOS`; a variável está excluída da seleção inicial.
 - Avaliação exaustiva da qualidade e dos valores das variáveis.
 - Verificação dos períodos de referência antes de combinar estimativas populacionais do IBGE com indicadores do Censo Escolar.
-- Consultas analíticas em SQL (Etapa 5).
+- Análise de evolução temporal (após expansão do ETL para 2020–2024).
 - Integração futura das tabelas de turma, gestor e cursos técnicos ao ETL.
-- Criação do dashboard.
+- Criação do dashboard no Power BI (Etapa 6).
 
 A IA deverá respeitar esse estado e não afirmar que alguma dessas tarefas já foi executada.
 
@@ -488,7 +489,7 @@ A IA deverá respeitar esse estado e não afirmar que alguma dessas tarefas já 
 
 ## 15. Primeira tarefa da IA
 
-Iniciar a Etapa 5: consultas analíticas em SQL sobre o Data Warehouse (`dw`) no PostgreSQL `educacao_numeros`.
+Iniciar a Etapa 6: visualização dos dados com Power BI conectado ao PostgreSQL (`educacao_numeros`, schema `dw`).
 
 O ETL inicial foi executado para Escola, Matrícula e Docente. A próxima atividade é definir requisitos de armazenamento, entidades, relacionamentos e granularidades usando os dados processados e as limitações documentadas.
 

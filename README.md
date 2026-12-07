@@ -54,11 +54,31 @@ A escolha de 2025 como piloto está registrada em [`agente/DECISIONS.md`](agente
 | Power BI | Dashboard |
 | Git | Versionamento |
 
+## Arquitetura desenvolvida
+
+```text
+Microdados INEP (data/raw/)
+        │
+        ▼  Python + Pandas (src/etl/process_censo_2025.py)
+CSVs tratados do Maranhão (data/processed/inep/2025/)
+        │
+        ▼  Python + psycopg COPY (src/etl/load_postgres_2025.py)
+PostgreSQL: schema staging ──▶ schema dw (Star Schema)
+        │
+        ├──▶ Consultas Analíticas SQL (sql/06_analises_2025.sql)
+        └──▶ Power BI Desktop (docs/guia_powerbi_2025.md)
+```
+
 ## Estado atual
 
-O pacote oficial de 2025 foi extraído em `data/raw/inep/microdados_censo_escolar_2025_v2/`; os seis hashes MD5 conferem com o manifesto do INEP. A estrutura e o dicionário foram inspecionados, e a seleção inicial para Escola, Matrícula e Docente foi aprovada. O ETL inicial foi executado para essas três tabelas e exportou arquivos tratados para o Maranhão. PostgreSQL, análises SQL e dashboard ainda não foram implementados.
+O piloto de **2025** está com as etapas de preparação, exploração, ETL, Data Warehouse PostgreSQL e análises SQL concluídas e validadas:
 
-A fonte do IBGE foi verificada: os 217 códigos municipais retornados pela consulta SIDRA para 2025 coincidem com os 217 códigos do Maranhão no INEP. A população total fica restrita à contextualização; não será usada como denominador para taxas de escolarização. Os períodos de referência também serão verificados antes de combinar valores nas análises. Detalhes e limitações em [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md).
+- **Exploração e ETL:** pacote oficial V2 validado por MD5, seleção aprovada para Escola, Matrícula e Docente e exportação tratada em `data/processed/inep/2025/`.
+- **Data Warehouse (`educacao_numeros`):** modelagem dimensional implementada em PostgreSQL (`staging` + `dw`), carregada e validada com **13.226** escolas, **11.123** registros de matrícula, **11.123** de docentes e **217** municípios, preservando os **2.007** nulos de infraestrutura das escolas paralisadas/extintas.
+- **Análises SQL:** consultas executadas e documentadas em [`docs/analises_sql_2025.md`](docs/analises_sql_2025.md).
+- **Power BI:** guia de conexão, modelo estrela, medidas DAX e checklist de validação prontos em [`docs/guia_powerbi_2025.md`](docs/guia_powerbi_2025.md) (aguardando montagem do `.pbix` e capturas de tela).
+
+A fonte do IBGE foi verificada: os 217 códigos municipais retornados pela consulta SIDRA para 2025 coincidem com os 217 códigos do Maranhão no INEP. A população total fica restrita à contextualização; não será usada como denominador para taxas de escolarização. Detalhes e limitações em [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md).
 
 O download oficial deve ser salvo em `data/raw/inep/`. Os arquivos dessa pasta são ignorados pelo Git; os dados brutos devem permanecer locais e sem alterações.
 
@@ -77,7 +97,9 @@ Para validar as bibliotecas instaladas:
 .\.venv\Scripts\python.exe -c "import pandas, numpy, matplotlib; print(pandas.__version__, numpy.__version__, matplotlib.__version__)"
 ```
 
-Dependências atualmente testadas: pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2 e openpyxl 3.1.5. `openpyxl` é usada para ler o dicionário oficial em Excel. `ipykernel`, `nbformat` e `nbclient` dão suporte à criação e execução dos notebooks de exploração. Os intervalos de versões estão definidos em `requirements.txt`.
+Dependências testadas no ambiente Python 3.14: `pandas` 3.1.2, `numpy` 2.5.5, `matplotlib` 3.11.2, `openpyxl` 3.1.5, `psycopg[binary]` 3.3.9 e `python-dotenv` 1.2.4. Os intervalos de versões estão definidos em `requirements.txt`.
+
+Para conectar ao PostgreSQL, crie um arquivo `.env` na raiz a partir do modelo [`.env.example`](.env.example) com as credenciais da sua instância local (o `.env` é ignorado pelo Git).
 
 ## Exploração inicial
 
@@ -95,6 +117,34 @@ O ETL está em [`src/etl/process_censo_2025.py`](src/etl/process_censo_2025.py).
 ```
 
 As regras, saídas e limitações estão em [`docs/etl_censo_2025.md`](docs/etl_censo_2025.md). Para substituir saídas já existentes, execute o ETL com `--overwrite`.
+
+## Data Warehouse (PostgreSQL)
+
+A modelagem dimensional está documentada em [`docs/modelo_dados.md`](docs/modelo_dados.md) e organizada em dois schemas:
+
+- `staging`: espelha os CSVs processados (`escolas_ma_2025`, `matriculas_ma_2025`, `docentes_ma_2025`).
+- `dw`: modelo estrela com 4 dimensões (`dim_tempo`, `dim_municipio`, `dim_rede_ensino`, `dim_escola`) e 3 tabelas fato na granularidade `(nu_ano_censo, co_entidade)` (`fato_infraestrutura`, `fato_matriculas`, `fato_docentes`).
+
+Para criar as tabelas, carregar os dados via `COPY`, transformar `staging -> dw` e validar as contagens:
+
+```powershell
+.\.venv\Scripts\python.exe src/etl/load_postgres_2025.py
+```
+
+Os scripts SQL correspondentes estão em [`sql/01_create_schemas.sql`](sql/01_create_schemas.sql) a [`sql/05_load_dw_2025.sql`](sql/05_load_dw_2025.sql).
+
+## Análises SQL e principais resultados (2025)
+
+As consultas analíticas estão em [`sql/06_analises_2025.sql`](sql/06_analises_2025.sql) e os resultados consolidados em [`docs/analises_sql_2025.md`](docs/analises_sql_2025.md). Principais números observados no Maranhão em 2025:
+
+- **Escolas cadastradas:** `13.226` (`11.219` em atividade, `1.847` paralisadas e `160` extintas no ano do Censo).
+- **Redes de ensino (escolas ativas):** a rede municipal concentra `8.989` escolas (`80,12%`), `1.259.991` matrículas e `94.010` docentes. Total estadual: `1.821.863` matrículas na Educação Básica e `130.782` docentes.
+- **Infraestrutura (`11.219` escolas ativas):** `86,11%` possuem acesso à internet, `91,22%` água potável, `29,94%` biblioteca/sala de leitura, `9,77%` laboratório de informática e `7,51%` não possuem esgotamento sanitário.
+- **Desigualdade urbana × rural:** internet (`97,62%` urbana vs. `79,25%` rural), biblioteca/sala de leitura (`54,85%` vs. `15,07%`) e ausência de esgoto (`1,72%` vs. `10,96%`).
+
+## Dashboard (Power BI)
+
+O roteiro de conexão ao PostgreSQL, relacionamentos do modelo estrela, medidas DAX e checklist de validação numérica está em [`docs/guia_powerbi_2025.md`](docs/guia_powerbi_2025.md). Os arquivos do painel e capturas de tela serão adicionados na pasta `powerbi/`.
 
 ## Obter os microdados
 
@@ -143,7 +193,12 @@ O pacote pode ser grande. Não o envie ao GitHub nem altere o arquivo original. 
 - [`docs/compatibilidade_ibge_2025.md`](docs/compatibilidade_ibge_2025.md): consulta da população estimada do IBGE e validação dos códigos municipais.
 - [`docs/variaveis_candidatas_2025.md`](docs/variaveis_candidatas_2025.md): seleção inicial aprovada para escola, matrícula e docente.
 - [`docs/etl_censo_2025.md`](docs/etl_censo_2025.md): regras, saídas e validações do ETL inicial.
+- [`docs/modelo_dados.md`](docs/modelo_dados.md): especificação do modelo dimensional e diagrama ER do Data Warehouse.
+- [`docs/analises_sql_2025.md`](docs/analises_sql_2025.md): resultados das consultas SQL e regras de interpretação.
+- [`docs/guia_powerbi_2025.md`](docs/guia_powerbi_2025.md): guia de conexão, medidas DAX e validação para o Power BI.
 - [`src/etl/process_censo_2025.py`](src/etl/process_censo_2025.py): execução reproduzível do ETL inicial.
+- [`src/etl/load_postgres_2025.py`](src/etl/load_postgres_2025.py): carga `staging -> dw` e validação no PostgreSQL.
+- [`sql/`](sql/): scripts DDL, carga e consultas analíticas.
 - [`notebooks/01_exploracao_2025.ipynb`](notebooks/01_exploracao_2025.ipynb): perfil inicial das tabelas de escola, matrícula e docente.
 
 ## Licença e uso dos dados
