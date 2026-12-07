@@ -69,7 +69,7 @@ Utilize os seguintes status:
 
 ---
 
-## 5. Etapa 3 !: c
+## 5. Etapa 3 !: Exploração e tratamento dos dados
 
 **Objetivo:** desenvolver o processo de preparação dos dados utilizando Python.
 
@@ -94,18 +94,18 @@ Utilize os seguintes status:
 
 **Objetivo:** desenvolver um Data Warehouse utilizando PostgreSQL.
 
-- [ ] Definir os requisitos de armazenamento.
-- [ ] Identificar as entidades e os relacionamentos necessários.
-- [ ] Definir a granularidade das tabelas de fatos.
-- [ ] Projetar o modelo dimensional.
-- [ ] Criar o diagrama entidade-relacionamento ou modelo dimensional.
-- [ ] Definir as dimensões.
-- [ ] Definir as tabelas de fatos.
-- [ ] Criar o banco de dados PostgreSQL.
-- [ ] Implementar as tabelas utilizando SQL.
-- [ ] Definir chaves primárias e estrangeiras.
-- [ ] Definir restrições de integridade.
-- [ ] Criar índices quando necessário.
+- [x] Definir os requisitos de armazenamento.
+- [x] Identificar as entidades e os relacionamentos necessários.
+- [x] Definir a granularidade das tabelas de fatos.
+- [x] Projetar o modelo dimensional.
+- [x] Criar o diagrama entidade-relacionamento ou modelo dimensional.
+- [x] Definir as dimensões.
+- [x] Definir as tabelas de fatos.
+- [!] Criar o banco de dados PostgreSQL. *(Bloqueada: PostgreSQL não encontrado instalado/em execução no ambiente local; scripts DDL prontos em `sql/` aguardando instância ativa.)*
+- [ ] Implementar as tabelas utilizando SQL. *(Scripts DDL criados em `sql/01_create_schemas.sql`, `sql/02_create_staging.sql` e `sql/03_create_dw.sql`; falta executar no PostgreSQL.)*
+- [ ] Definir chaves primárias e estrangeiras. *(Definidas em `sql/03_create_dw.sql`; falta executar no PostgreSQL.)*
+- [ ] Definir restrições de integridade. *(Definidas em `sql/03_create_dw.sql`; falta executar no PostgreSQL.)*
+- [ ] Criar índices quando necessário. *(Definidos em `sql/04_create_indexes.sql`; falta executar no PostgreSQL.)*
 - [ ] Testar a integridade dos dados carregados.
 
 **Modelo inicial sugerido:**
